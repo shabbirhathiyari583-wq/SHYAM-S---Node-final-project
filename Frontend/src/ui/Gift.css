@@ -1,0 +1,385 @@
+/* 
+
+.gift-section {
+    width: 100%;
+    padding: 35px 0;
+    background: #ffffff;
+}
+
+
+.gift-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.gift-heading h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #111;
+    margin: 0;
+}
+
+.gift-heading span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #78bce9;
+}
+
+
+
+.gift-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+
+
+.gift-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gift-top {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 12px;
+}
+
+
+
+.gift-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    background: #f3f3f3;
+    overflow: hidden;
+    text-align: center;
+    color: #111;
+}
+
+
+
+.gift-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+.gift-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gift-card:hover .gift-image img {
+    transform: scale(1.04);
+}
+
+
+
+.gift-title {
+    position: relative;
+    width: 90%;
+    min-height: 35px;
+    margin: -1px auto 0;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    padding: 8px 5px;
+}
+
+
+
+.gift-top .gift-card {
+    height: 190px;
+}
+
+
+
+.gift-electronics {
+    height: 190px;
+}
+
+.gift-electronics .gift-image {
+    height: 155px;
+}
+
+.gift-electronics .gift-title {
+    width: 88%;
+    min-height: 35px;
+}
+
+
+
+.gift-baby {
+    height: 394px;
+}
+
+.gift-baby .gift-image {
+    height: 355px;
+}
+
+.gift-baby .gift-title {
+    width: 100%;
+    height: 39px;
+    margin: 0;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .gift-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .gift-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gift-baby {
+        height: auto;
+    }
+
+    .gift-baby .gift-image {
+        height: 320px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gift-section {
+        padding: 25px 0;
+    }
+
+    .gift-top {
+        gap: 8px;
+    }
+
+    .gift-image {
+        height: 140px;
+    }
+
+    .gift-top .gift-card {
+        height: 140px;
+    }
+
+    .gift-electronics {
+        height: 160px;
+    }
+
+    .gift-electronics .gift-image {
+        height: 125px;
+    }
+
+    .gift-baby .gift-image {
+        height: 250px;
+    }
+
+    .gift-title {
+        font-size: 9px;
+    }
+
+} */
+
+.gift-section {
+  --gift-ratio: 0.2375; /* row height = grid width x ratio (190 / 800) */
+  --gift-gap: 13px;
+  --gift-text: #111;
+  --gift-blue: #6fbcf5;
+  --gift-bg: #ececec;
+  padding: 40px 0;
+  font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Heading with blue dots */
+.gift-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gift-text);
+}
+
+.gift-heading::before,
+.gift-heading::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gift-blue);
+}
+
+/* Grid: 256 | 189 | 324 proportions, two rows */
+.gift-grid {
+  display: grid;
+  grid-template-columns: 256fr 189fr 324fr;
+  grid-auto-rows: auto;
+  gap: var(--gift-gap);
+  width: 100%;
+  container-type: inline-size; /* lets tiles size themselves from the grid width */
+}
+
+.gift-beauty {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.gift-summer {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.gift-electronics {
+  grid-column: 1 / 3;
+  grid-row: 2;
+}
+
+.gift-kids {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
+/* Row height follows the grid width so the layout fills the container */
+.gift-beauty,
+.gift-summer,
+.gift-electronics {
+  height: calc(100cqw * var(--gift-ratio));
+}
+
+/* Tile */
+.gift-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--gift-bg);
+  color: var(--gift-text);
+  text-decoration: none;
+}
+
+.gift-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gift-tile:hover img,
+.gift-tile:focus-visible img {
+  transform: scale(1.03);
+}
+
+.gift-tile:focus-visible {
+  outline: 2px solid var(--gift-blue);
+  outline-offset: 2px;
+}
+
+/* White label box on the bottom edge of the image */
+.gift-label {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80%;
+  padding: 11px 8px;
+  background: #fff;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gift-electronics .gift-label {
+  width: 88%;
+}
+
+.gift-summer .gift-label {
+  width: 72%;
+}
+
+/* Tall tile: image + caption underneath */
+.gift-kids {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  overflow: visible;
+}
+
+.gift-kids img {
+  position: static;
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  background: var(--gift-bg);
+}
+
+.gift-caption {
+  flex: 0 0 auto;
+  padding: 12px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Responsive: stack tiles */
+@media (max-width: 767.98px) {
+  .gift-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .gift-beauty,
+  .gift-summer,
+  .gift-electronics,
+  .gift-kids {
+    grid-row: auto;
+  }
+
+  .gift-beauty {
+    grid-column: 1 / 3;
+    height: 190px;
+  }
+
+  .gift-summer {
+    grid-column: 1 / 3;
+    height: 190px;
+  }
+
+  .gift-electronics {
+    grid-column: 1 / 3;
+    height: 190px;
+  }
+
+  .gift-kids {
+    grid-column: 1 / 3;
+    height: 400px;
+  }
+
+  .gift-label,
+  .gift-electronics .gift-label,
+  .gift-summer .gift-label {
+    width: 80%;
+  }
+}
